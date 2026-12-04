@@ -27,7 +27,12 @@ Headline findings (10 MW process heat, EUR 2025, natural gas + EUA 76 EUR/t as r
 * With a retrofit, break-even CO2 falls as the process gets hotter (595 EUR/t at 300 degC to
   379 EUR/t at 1300 degC, cold air), because gas wastes more of its heat in hot processes.
 * Price-following electrolysis cuts the electricity bill by about 23 % (rolling day-ahead
-  keeps 93 % of that), but only with an oversized electrolyser.
+  keeps 93 % of that, a strictly ex-ante schedule about 90 %), but only with an oversized electrolyser.
+* The v0.2 corrections of the step repos, stacked (ex-ante dispatch + sourced network charges,
+  [report section 3.6](report/README.md#36-the-v02-corrections-stacked-added-2026-12-04)), leave DFB
+  at 268.8 EUR/MWh (454 EUR/t) and the ranking unchanged. Full methanation rises 575 -> 583
+  EUR/MWh with the electrolyser grid-fee exemption and to 654 (break-even 1,454 EUR/t) without it.
+  The 50 % partial-methanation design is not carbon-free.
 
 ![Levers on the cost gap](report/figures/00_levers_dfb_1000C.png)
 
@@ -72,12 +77,12 @@ streams, H2/O2 flows and electricity. Operating strategies are pluggable agents 
 | # | Repository | Content | Status |
 |---|---|---|---|
 | 1 | [biomass-process-heat](https://github.com/DataWithSyed/biomass-process-heat) (this repo) | overview, architecture, roadmap, [methods notes](docs/methods.md), [scenarios](docs/scenarios.md), final report | done |
-| 2 | [biomass-heat-plant-model](https://github.com/DataWithSyed/biomass-heat-plant-model) | modular agent-based plant model, mass and energy balances, gas quality, O2/H2 demand | v0.1 done |
-| 3 | [biomass-heat-electrolysis-dispatch](https://github.com/DataWithSyed/biomass-heat-electrolysis-dispatch) | price-dependent electrolysis and H2/O2 storage strategies on real German day-ahead prices | v0.1 done |
-| 4 | [biomass-heat-lcoh](https://github.com/DataWithSyed/biomass-heat-lcoh) | LCOH, natural gas + EU ETS comparison, break-even CO2, sensitivity, Monte Carlo, tornado charts | v0.1 done |
-| 5 | [biomass-heat-scenarios](https://github.com/DataWithSyed/biomass-heat-scenarios) | process scenarios P1–P4 (300–1300 degC, load profiles), recuperative air preheat, gas-quality feasibility filter, ranking | v0.1 done |
-| 6 | [biomass-heat-dashboard](https://github.com/DataWithSyed/biomass-heat-dashboard) | interactive Streamlit UI: process requirement → feasible chains → LCOH / break-even CO2 vs natural gas, precomputed or live recompute | v0.1 done |
-| 7 | this repo, [`report/`](report/README.md) | final write-up of results | done |
+| 2 | [biomass-heat-plant-model](https://github.com/DataWithSyed/biomass-heat-plant-model) | modular agent-based plant model, mass and energy balances, gas quality, O2/H2 demand | v0.2 (carbon screen) |
+| 3 | [biomass-heat-electrolysis-dispatch](https://github.com/DataWithSyed/biomass-heat-electrolysis-dispatch) | price-dependent electrolysis and H2/O2 storage strategies on real German day-ahead prices | v0.2 (ex-ante O5) |
+| 4 | [biomass-heat-lcoh](https://github.com/DataWithSyed/biomass-heat-lcoh) | LCOH, natural gas + EU ETS comparison, break-even CO2, sensitivity, Monte Carlo, tornado charts | v0.2 (network charges) |
+| 5 | [biomass-heat-scenarios](https://github.com/DataWithSyed/biomass-heat-scenarios) | process scenarios P1–P4 (300–1300 degC, load profiles), recuperative air preheat, gas-quality feasibility filter, ranking | v0.2 (flame check) |
+| 6 | [biomass-heat-dashboard](https://github.com/DataWithSyed/biomass-heat-dashboard) | interactive Streamlit UI: process requirement → feasible chains → LCOH / break-even CO2 vs natural gas, precomputed or live recompute | v0.2 (switching values) |
+| 7 | this repo, [`report/`](report/README.md) | final write-up of results; v0.2 corrections stacked (section 3.6) | done, updated 2026-12-04 |
 
 - [x] **1. Umbrella repo**: README, architecture, roadmap, methods/literature notes, scenario definitions (2026-11-05)
 - [x] **2. Plant model** [`biomass-heat-plant-model`](https://github.com/DataWithSyed/biomass-heat-plant-model): agents, gasifier (air/oxyfuel/steam), cleaning, methanation (none/partial/full), electrolyser, H2/O2 storage, ASU, burner, market; design-point and hourly simulation; 33 tests (2026-11-05)
@@ -86,7 +91,8 @@ streams, H2/O2 flows and electricity. Operating strategies are pluggable agents 
 - [x] **5. Scenarios and screening** [`biomass-heat-scenarios`](https://github.com/DataWithSyed/biomass-heat-scenarios): P1–P4 (300/800/1000/1300 degC, continuous or two-shift), with and without recuperative air preheat; rolling day-ahead electrolyser LP for time-varying demand; ASU cost and power now sourced (VTT Technology 91); DVGW G 260 H-gas limits as a gas-quality filter; DFB is cheapest wherever a burner retrofit is allowed, 1000 degC continuous is the best case (453 EUR/t), two-shift operation pushes break-even CO2 above 1,000 EUR/t, only full methanation suits a retrofit-free 1300 degC furnace; 25 tests (2026-11-08)
 - [x] **6. Dashboard** [`biomass-heat-dashboard`](https://github.com/DataWithSyed/biomass-heat-dashboard): Streamlit app; pick P1–P4 or any temperature 300–1300 degC, load profile, burner retrofit yes/no, air preheat, cost case and price sliders; feasibility via the step-5 filter, LCOH breakdown and LCOH-vs-CO2 chart; live recompute reproduces the step-5 matrix to 1e-9; new temperature sweep: without a burner retrofit only full methanation is feasible at any temperature (about 2× the LCOH), with a retrofit break-even CO2 falls from 595 (300 degC) to 379 EUR/t (1300 degC); 20 tests incl. Streamlit AppTest (2026-11-09)
 - [x] **7. Final report** in this repo ([`report/`](report/README.md)): problem, method chain, key tables and figures from every step (copied with source commits), temperature-sweep finding, limitations, references (2026-11-10)
-- [ ] Plant-model enhancements: DFB flue-gas heat recovery, tar/C2+ species, part-load behaviour, flame dissociation (recuperative air preheat is now covered via the burner's air temperature in step 5)
+- [x] **v0.2 corrections stacked** in the report ([section 3.6](report/README.md#36-the-v02-corrections-stacked-added-2026-12-04), `report/scripts/v02_combined.py`, `report/tests`): ex-ante O5 dispatch with re-sizing + sourced network charges on all chains; reproduces v0.1 central exactly; ranking unchanged (2026-12-04)
+- [ ] Plant-model enhancements: DFB flue-gas heat recovery, tar/C2+ species, part-load behaviour (carbon screen done in plant model v0.2; flame dissociation checked in scenarios v0.2)
 
 ## First results (from the plant model, 10 MW of heat at 1000 degC)
 

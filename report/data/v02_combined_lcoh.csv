@@ -1,0 +1,55 @@
+dispatch,grid,config,lcoh,electricity_da,electricity_network,gap_to_ng,ng_lcoh,breakeven_co2_eur_t,capacity_factor,storage_h,carbon_screen
+O4 (v0.1),DA only,air,329.7941,2.1507,0.0000,207.0497,122.7444,612.4549,,,ok
+O4 (v0.1),DA only,oxy_none,282.3242,6.0569,0.0000,159.5799,122.7444,489.4676,,,ok
+O4 (v0.1),DA only,steam_dfb,268.2437,0.8309,0.0000,145.4993,122.7444,452.9870,,,ok
+O4 (v0.1),DA only,oxy_none_elec,328.7768,58.8060,0.0000,206.0324,122.7444,609.8193,2.5000,24.0000,ok
+O4 (v0.1),DA only,oxy_partial,555.3566,127.9809,0.0000,432.6123,122.7444,1196.8538,2.5000,24.0000,not carbon-free as designed (plant model v0.2: graphite at 300 degC / 10 bar; needs >= 71 % of stoichiometric H2)
+O4 (v0.1),DA only,oxy_full,575.3208,161.4101,0.0000,452.5764,122.7444,1248.5779,2.5000,24.0000,ok
+O4 (v0.1),"network, electrolyser exempt",air,331.1778,2.1507,1.3837,208.4334,122.7444,616.0398,,,ok
+O4 (v0.1),"network, electrolyser exempt",oxy_none,285.3520,6.0569,3.0277,162.6076,122.7444,497.3120,,,ok
+O4 (v0.1),"network, electrolyser exempt",steam_dfb,268.7783,0.8309,0.5346,146.0339,122.7444,454.3720,,,ok
+O4 (v0.1),"network, electrolyser exempt",oxy_none_elec,328.9520,58.8060,0.1752,206.2076,122.7444,610.2732,2.5000,24.0000,ok
+O4 (v0.1),"network, electrolyser exempt",oxy_partial,557.3820,127.9809,2.0253,434.6376,122.7444,1202.1011,2.5000,24.0000,not carbon-free as designed (plant model v0.2: graphite at 300 degC / 10 bar; needs >= 71 % of stoichiometric H2)
+O4 (v0.1),"network, electrolyser exempt",oxy_full,576.6364,161.4101,1.3156,453.8921,122.7444,1251.9866,2.5000,24.0000,ok
+O4 (v0.1),network on all electricity,air,331.1778,2.1507,1.3837,208.4334,122.7444,616.0398,,,ok
+O4 (v0.1),network on all electricity,oxy_none,285.3520,6.0569,3.0277,162.6076,122.7444,497.3120,,,ok
+O4 (v0.1),network on all electricity,steam_dfb,268.7783,0.8309,0.5346,146.0339,122.7444,454.3720,,,ok
+O4 (v0.1),network on all electricity,oxy_none_elec,354.8694,58.8060,26.0925,232.1250,122.7444,677.4211,2.5000,24.0000,ok
+O4 (v0.1),network on all electricity,oxy_partial,612.1883,127.9809,56.8317,489.4439,122.7444,1344.0962,2.5000,24.0000,not carbon-free as designed (plant model v0.2: graphite at 300 degC / 10 bar; needs >= 71 % of stoichiometric H2)
+O4 (v0.1),network on all electricity,oxy_full,647.8398,161.4101,72.5190,525.0954,122.7444,1436.4638,2.5000,24.0000,ok
+"O5 weekly, O4 size",DA only,air,329.7941,2.1507,0.0000,207.0497,122.7444,612.4549,,,ok
+"O5 weekly, O4 size",DA only,oxy_none,282.3242,6.0569,0.0000,159.5799,122.7444,489.4676,,,ok
+"O5 weekly, O4 size",DA only,steam_dfb,268.2437,0.8309,0.0000,145.4993,122.7444,452.9870,,,ok
+"O5 weekly, O4 size",DA only,oxy_none_elec,331.1433,61.1726,0.0000,208.3990,122.7444,615.9506,2.5000,24.0000,ok
+"O5 weekly, O4 size",DA only,oxy_partial,560.2610,132.8852,0.0000,437.5166,122.7444,1209.5602,2.5000,24.0000,not carbon-free as designed (plant model v0.2: graphite at 300 degC / 10 bar; needs >= 71 % of stoichiometric H2)
+"O5 weekly, O4 size",DA only,oxy_full,581.6924,167.7817,0.0000,458.9480,122.7444,1265.0858,2.5000,24.0000,ok
+"O5 weekly, O4 size","network, electrolyser exempt",air,331.1778,2.1507,1.3837,208.4334,122.7444,616.0398,,,ok
+"O5 weekly, O4 size","network, electrolyser exempt",oxy_none,285.3520,6.0569,3.0277,162.6076,122.7444,497.3120,,,ok
+"O5 weekly, O4 size","network, electrolyser exempt",steam_dfb,268.7783,0.8309,0.5346,146.0339,122.7444,454.3720,,,ok
+"O5 weekly, O4 size","network, electrolyser exempt",oxy_none_elec,331.3185,61.1726,0.1752,208.5742,122.7444,616.4045,2.5000,24.0000,ok
+"O5 weekly, O4 size","network, electrolyser exempt",oxy_partial,562.2863,132.8852,2.0253,439.5419,122.7444,1214.8075,2.5000,24.0000,not carbon-free as designed (plant model v0.2: graphite at 300 degC / 10 bar; needs >= 71 % of stoichiometric H2)
+"O5 weekly, O4 size","network, electrolyser exempt",oxy_full,583.0080,167.7817,1.3156,460.2637,122.7444,1268.4944,2.5000,24.0000,ok
+"O5 weekly, O4 size",network on all electricity,air,331.1778,2.1507,1.3837,208.4334,122.7444,616.0398,,,ok
+"O5 weekly, O4 size",network on all electricity,oxy_none,285.3520,6.0569,3.0277,162.6076,122.7444,497.3120,,,ok
+"O5 weekly, O4 size",network on all electricity,steam_dfb,268.7783,0.8309,0.5346,146.0339,122.7444,454.3720,,,ok
+"O5 weekly, O4 size",network on all electricity,oxy_none_elec,357.3188,61.1726,26.1754,234.5744,122.7444,683.7673,2.5000,24.0000,ok
+"O5 weekly, O4 size",network on all electricity,oxy_partial,617.2679,132.8852,57.0070,494.5236,122.7444,1357.2567,2.5000,24.0000,not carbon-free as designed (plant model v0.2: graphite at 300 degC / 10 bar; needs >= 71 % of stoichiometric H2)
+"O5 weekly, O4 size",network on all electricity,oxy_full,654.4391,167.7817,72.7467,531.6948,122.7444,1453.5618,2.5000,24.0000,ok
+"O5 weekly, re-sized",DA only,air,329.7941,2.1507,0.0000,207.0497,122.7444,612.4549,,,ok
+"O5 weekly, re-sized",DA only,oxy_none,282.3242,6.0569,0.0000,159.5799,122.7444,489.4676,,,ok
+"O5 weekly, re-sized",DA only,steam_dfb,268.2437,0.8309,0.0000,145.4993,122.7444,452.9870,,,ok
+"O5 weekly, re-sized",DA only,oxy_none_elec,331.1433,61.1726,0.0000,208.3990,122.7444,615.9506,2.5000,24.0000,ok
+"O5 weekly, re-sized",DA only,oxy_partial,560.2610,132.8852,0.0000,437.5166,122.7444,1209.5602,2.5000,24.0000,not carbon-free as designed (plant model v0.2: graphite at 300 degC / 10 bar; needs >= 71 % of stoichiometric H2)
+"O5 weekly, re-sized",DA only,oxy_full,581.6924,167.7817,0.0000,458.9480,122.7444,1265.0858,2.5000,24.0000,ok
+"O5 weekly, re-sized","network, electrolyser exempt",air,331.1778,2.1507,1.3837,208.4334,122.7444,616.0398,,,ok
+"O5 weekly, re-sized","network, electrolyser exempt",oxy_none,285.3520,6.0569,3.0277,162.6076,122.7444,497.3120,,,ok
+"O5 weekly, re-sized","network, electrolyser exempt",steam_dfb,268.7783,0.8309,0.5346,146.0339,122.7444,454.3720,,,ok
+"O5 weekly, re-sized","network, electrolyser exempt",oxy_none_elec,331.3185,61.1726,0.1752,208.5742,122.7444,616.4045,2.5000,24.0000,ok
+"O5 weekly, re-sized","network, electrolyser exempt",oxy_partial,562.2863,132.8852,2.0253,439.5419,122.7444,1214.8075,2.5000,24.0000,not carbon-free as designed (plant model v0.2: graphite at 300 degC / 10 bar; needs >= 71 % of stoichiometric H2)
+"O5 weekly, re-sized","network, electrolyser exempt",oxy_full,583.0080,167.7817,1.3156,460.2637,122.7444,1268.4944,2.5000,24.0000,ok
+"O5 weekly, re-sized",network on all electricity,air,331.1778,2.1507,1.3837,208.4334,122.7444,616.0398,,,ok
+"O5 weekly, re-sized",network on all electricity,oxy_none,285.3520,6.0569,3.0277,162.6076,122.7444,497.3120,,,ok
+"O5 weekly, re-sized",network on all electricity,steam_dfb,268.7783,0.8309,0.5346,146.0339,122.7444,454.3720,,,ok
+"O5 weekly, re-sized",network on all electricity,oxy_none_elec,357.3188,61.1726,26.1754,234.5744,122.7444,683.7673,2.5000,24.0000,ok
+"O5 weekly, re-sized",network on all electricity,oxy_partial,617.2679,132.8852,57.0070,494.5236,122.7444,1357.2567,2.5000,24.0000,not carbon-free as designed (plant model v0.2: graphite at 300 degC / 10 bar; needs >= 71 % of stoichiometric H2)
+"O5 weekly, re-sized",network on all electricity,oxy_full,654.4391,167.7817,72.7467,531.6948,122.7444,1453.5618,2.5000,24.0000,ok

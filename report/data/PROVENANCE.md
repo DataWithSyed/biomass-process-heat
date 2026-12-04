@@ -18,5 +18,16 @@ Derived in this repo by `scripts/make_figures.py` (reads only the CSVs above):
 
 Regenerate: `pip install pandas matplotlib && python report/scripts/make_figures.py`.
 
+Computed in this repo on 2026-12-04 by `scripts/v02_combined.py`, which imports the step packages at
+these commits (editable installs from clones): biomass-heat-plant-model `6ea2d6d` (v0.2.0),
+biomass-heat-electrolysis-dispatch `4d2a9c8` (v0.2.0), biomass-heat-lcoh `c307a6c` (v0.2.0;
+its `data/de_lu_da_hourly.csv.gz`, 8,761 h, mean 110.83 EUR/MWh, and its Eurostat network-charge file):
+
+* `data/v02_combined_lcoh.csv` (LCOH, network component, gap to gas and break-even CO2 for 3 dispatch x 3 grid cases)
+* `data/v02_sizing_grid_O4_O5.csv` (electrolyser sizing grid under O4 and O5)
+* `figures/08_v02_combined.png`
+
+The copies above (2026-11-10) are unchanged; the v0.1 central LCOH is reproduced exactly.
+
 The day-ahead prices behind steps 3-6 are Energy-Charts.info (Fraunhofer ISE) DE-LU data,
 CC BY 4.0, underlying source Bundesnetzagentur | SMARD.de.

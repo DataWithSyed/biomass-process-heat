@@ -1,6 +1,6 @@
 # Biomass gasification for industrial process heat: final report
 
-**Project:** Biomass Process Heat (step 7 of 7) · **Author:** Taha Nasir ([@DataWithSyed](https://github.com/DataWithSyed)) · **Date:** 2026-11-10
+**Project:** Biomass Process Heat (step 7 of 7) · **Author:** Taha Nasir ([@DataWithSyed](https://github.com/DataWithSyed)) · **Date:** 2026-11-10 (section 3.6 added 2026-12-04)
 
 This report pulls together the results of the five step repositories. Every number below
 comes from a CSV or figure produced by the code in those repositories. The copies used here
@@ -30,8 +30,9 @@ Costs are EUR 2025 per MWh of useful heat unless stated otherwise.
    process temperature from 300 to 1300 °C.
 4. **Electrolysis is expensive, and price-following helps only when it is oversized.**
    With a 1.5× oversized electrolyser and 24 h of H2/O2 storage, a perfect-foresight
-   schedule cuts the electricity bill by about 23 %. A realisable rolling day-ahead schedule
-   keeps 93 % of that saving. At 1.0× capacity the saving is below 1 %. Electrolytic H2 for
+   schedule cuts the electricity bill by about 23 %. A rolling day-ahead schedule with the
+   next day's realised prices as look-ahead keeps 93 % of that saving; a strictly ex-ante one
+   (only the committed day's prices known) keeps about 90 % (section 3.6). At 1.0× capacity the saving is below 1 %. Electrolytic H2 for
    methanation still roughly doubles the LCOH at 2025–26 German power prices.
 5. **Temperature sweep finding.** With a burner retrofit and cold combustion air, the
    break-even CO2 price of the best chain *falls* as the process gets hotter, from 595 EUR/t
@@ -221,6 +222,52 @@ into a screening tool. Its temperature sweep (continuous duty, central costs, 30
 |---|---|
 | *Fig. 6a. Dashboard (headless screenshot).* | *Fig. 6b. Temperature sweep.* |
 
+### 3.6 The v0.2 corrections stacked (added 2026-12-04)
+
+After this report, each step repository was extended once (v0.2.0, 2026-11-27 to 12-03), and
+each tested one correction on its own. Three of them leave the cost numbers above unchanged:
+the equilibrium flame check (scenarios, `92ac31b`) changes no feasibility flag, the switching
+values (dashboard, `6f7ece6`) only add distance-to-parity views, and the carbon screen (plant
+model, `6ea2d6d`) adds a design flag: the **50 % partial-methanation chain is not carbon-free
+as designed** (graphite is stable at 300 °C / 10 bar; at least 71 % of the stoichiometric H2
+is needed). Its LCOH below is that of the v0.1 design and only shows the cost side.
+
+The other two change costs: ex-ante electrolyser dispatch (O5, dispatch `4d2a9c8`: only the
+committed day's prices are known, look-ahead = same hour last week) and the sourced
+electricity network charges (LCOH `c307a6c`: Eurostat nrg_pc_205_c, DE 2025, with or without
+the EnWG section 118(6) electrolyser exemption). [scripts/v02_combined.py](scripts/v02_combined.py)
+stacks both on the same chains. It re-runs the electrolyser sizing grid under O5, because an
+operator limited to ex-ante dispatch would also size for it. It first reproduces the v0.1
+central LCOH of section 3.3 exactly (max difference 0.0 EUR/MWh) and the LCOH repo's published
+network cases (full methanation 576.6 / 647.8).
+
+| Chain (10 MW, 1000 °C) | v0.1 central | + O5 ex-ante dispatch | + O5 + network, electrolyser exempt | + O5 + network on all electricity |
+|---|---:|---:|---:|---:|
+| Air gasification | 329.8 (612) | 329.8 (612) | 331.2 (616) | 331.2 (616) |
+| Oxyfuel, O2 from ASU | 282.3 (489) | 282.3 (489) | 285.4 (497) | 285.4 (497) |
+| **Steam DFB** | **268.2 (453)** | **268.2 (453)** | **268.8 (454)** | **268.8 (454)** |
+| Oxyfuel, electrolyser O2, H2 blended | 328.8 (610) | 331.1 (616) | 331.3 (616) | 357.3 (684) |
+| Oxyfuel + partial methanation (not carbon-free) | 555.4 (1,197) | 560.3 (1,210) | 562.3 (1,215) | 617.3 (1,357) |
+| Oxyfuel + full methanation | 575.3 (1,249) | 581.7 (1,265) | 583.0 (1,268) | 654.4 (1,454) |
+
+*LCOH in EUR/MWh_heat; break-even CO2 price in EUR/t in brackets; natural gas + EUA 122.7.
+Source: `data/v02_combined_lcoh.csv`, sizing grid `data/v02_sizing_grid_O4_O5.csv`.*
+
+![v0.2 corrections stacked](figures/08_v02_combined.png)
+
+* **The headline stands.** Steam DFB stays the cheapest chain in every case (268.2 → 268.8
+  EUR/MWh, break-even 453 → 454 EUR/t). It has no electrolyser, so dispatch does not touch it,
+  and its small power use pays only 0.6 EUR/MWh of network charges.
+* **Ex-ante dispatch costs the electrolyser chains 2–6 EUR/MWh_heat** (full methanation
+  +6.4, partial +4.9, H2-blended +2.3), because the power bill per MWh of heat rises by about
+  4 % (full methanation 161.4 → 167.8 EUR/MWh_heat). Re-sizing for O5 does not help: the
+  LCOH-optimal size stays at 2.5× electrolyser capacity with 24 h of storage for all three chains.
+* **The exemption matters more than the forecast.** Without the section 118(6) exemption,
+  network charges add 72–73 EUR/MWh_heat to full methanation. Stacked with O5, its break-even
+  CO2 price rises from 1,249 to 1,454 EUR/t. With the exemption the stack adds only 7.7
+  EUR/MWh_heat. The two effects add up almost linearly (+6.4 and +72.5 alone, +79.1 together).
+* The ranking does not change in any case, so the conclusions in section 4 are unchanged.
+
 ## 4. Discussion
 
 At 10 MW and 2025–26 prices, biomass gasification does not compete with natural gas for
@@ -245,17 +292,21 @@ buys power at around 85 EUR/MWh, which keeps electricity the largest cost item a
   understates 2025 plant costs. Electrolyser costs are pre-2020 expert estimates.
 * **Plant model.** Steady state per hour; quasi-equilibrium gasifier with a calibrated CH4
   yield and no tar, C2+, sulphur or nitrogen species; single-stage equilibrium methanation
-  without a carbon-deposition check; burner without flame dissociation, so flame
-  temperatures above about 2000 °C with preheated air are overstated; NOx not assessed.
+  (a carbon-deposition screen was added in plant model v0.2: the 50 % partial case is not
+  carbon-free, section 3.6); the burner energy balance has no flame dissociation (the scenarios
+  v0.2 equilibrium check lowers flame temperatures by up to 197 K with preheat but changes no
+  feasibility flag); NOx only as a relative equilibrium indicator.
 * **Heat integration.** Recovered syngas heat is reported but not optimised. In the DFB
   chain it does not cover the steam demand (2.7 vs 3.1 MW), so flue-gas heat recovery would
   be needed and is not modelled or costed.
 * **Prices.** One year of DE-LU day-ahead prices; no correlation between gas, power and CO2
-  prices in the Monte Carlo; no taxes, grid fees (except as a sensitivity) or subsidies. A
+  prices in the Monte Carlo; network charges are sourced since LCOH v0.2 (section 3.6), but
+  no other taxes, levy reliefs or subsidies are netted. A
   single 19 MW_th gas furnace sits below the EU ETS 1 threshold, so the national CO2 price
   or ETS 2 would apply in practice; the 50–200 EUR/t range covers this.
 * **Dispatch.** Ideal storage without compression energy; O3 is an upper bound; O4 has a
-  48 h look-ahead with a free terminal storage level per window.
+  48 h look-ahead with the next day's realised prices and a free terminal storage level per
+  window. The ex-ante O5 (dispatch v0.2) removes that look-ahead (section 3.6).
 * **Feasibility rules.** Gas-quality limits are for public-grid gas, not burner approvals.
   The ASU cost is extrapolated far below its reference size. Two-shift operation assumes hot
   standby without start-up losses.
@@ -274,6 +325,20 @@ figures here:
 ```bash
 pip install pandas matplotlib
 python report/scripts/make_figures.py
+```
+
+Section 3.6 needs the three model packages at the commits in [data/PROVENANCE.md](data/PROVENANCE.md)
+(about 10 minutes; it stops if the v0.1 central LCOH is not reproduced). The offline checks of the
+report data need only pandas and pytest:
+
+```bash
+git clone https://github.com/DataWithSyed/biomass-heat-plant-model.git            # 6ea2d6d
+git clone https://github.com/DataWithSyed/biomass-heat-electrolysis-dispatch.git  # 4d2a9c8
+git clone https://github.com/DataWithSyed/biomass-heat-lcoh.git                   # c307a6c
+pip install numpy pandas scipy matplotlib pytest
+pip install --no-deps -e biomass-heat-plant-model -e biomass-heat-electrolysis-dispatch -e biomass-heat-lcoh
+python report/scripts/v02_combined.py
+pytest report/tests
 ```
 
 ## References
